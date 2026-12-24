@@ -1,5 +1,5 @@
 export type Box = { x: number; y: number; w: number; h: number };
-export type Style = 'solid' | 'label' | 'pixelate';
+export type Style = 'solid' | 'pixelate';
 
 export function render(canvas: HTMLCanvasElement, image: ImageBitmap, boxes: Box[], style: Style) {
   canvas.width = image.width;
@@ -14,16 +14,9 @@ export function render(canvas: HTMLCanvasElement, image: ImageBitmap, boxes: Box
     const h = Math.min(image.height, Math.ceil(box.y + box.h)) - y;
     if (w <= 0 || h <= 0) continue;
 
-    if (style !== 'pixelate') {
+    if (style === 'solid') {
       ctx.fillStyle = '#000';
       ctx.fillRect(x, y, w, h);
-      if (style === 'label') {
-        ctx.fillStyle = '#fff';
-        ctx.font = `bold ${Math.min(h * 0.6, w / 6)}px system-ui, sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('REDACTED', x + w / 2, y + h / 2, w);
-      }
       continue;
     }
 

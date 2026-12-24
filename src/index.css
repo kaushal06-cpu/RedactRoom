@@ -1,99 +1,32 @@
 :root {
   color-scheme: dark;
-  font-family: Inter, system-ui, sans-serif;
-  background: radial-gradient(circle at 20% 0%, #231a4a, #0b0d14 55%) fixed;
+  font-family: system-ui, sans-serif;
+  background: #0f1117;
   color: #eef0f6;
 }
 main {
-  max-width: 960px;
-  min-height: 100vh;
+  max-width: 900px;
   margin: 0 auto;
   padding: 16px;
-}
-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-h1 {
-  background: linear-gradient(90deg, #a78bfa, #22d3ee);
-  -webkit-background-clip: text;
-  color: transparent;
-}
-.badge {
-  padding: 6px 12px;
-  border: 1px solid #2dd4bf55;
-  border-radius: 99px;
-  color: #5eead4;
-  font-size: 13px;
-}
-.drop {
-  position: relative;
-  display: grid;
-  gap: 6px;
-  place-items: center;
-  padding: 56px 16px;
-  text-align: center;
-  border: 2px dashed #4c4f7a;
-  border-radius: 18px;
-  background: #ffffff08;
-}
-.drop.small {
-  padding: 14px;
-}
-.drop span,
-.hash {
-  color: #9aa0b8;
-  font-size: 13px;
-}
-.drop input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-.drop:focus-within {
-  outline: 2px solid #a78bfa;
 }
 .bar {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin: 16px 0;
-  padding: 10px;
-  border: 1px solid #ffffff14;
-  border-radius: 14px;
-  background: #ffffff0a;
 }
 button,
 select {
   font: inherit;
   padding: 8px 14px;
-  border-radius: 10px;
-  border: 1px solid #333a5a;
-  background: #171a29;
+  border-radius: 8px;
+  border: 1px solid #333a4d;
+  background: #1b1f2b;
   color: inherit;
-  cursor: pointer;
-}
-button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-.primary {
-  border: 0;
-  background: linear-gradient(90deg, #7c5cff, #0ea5b7);
 }
 canvas {
-  display: block;
   max-width: 100%;
   height: auto;
-  margin: auto;
-  border-radius: 12px;
   touch-action: none;
   cursor: crosshair;
-}
-.hash {
-  word-break: break-all;
 }

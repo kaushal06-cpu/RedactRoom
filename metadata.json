@@ -1,0 +1,5 @@
+{
+  "name": "RedactRoom",
+  "description": "Hide faces and private details in an image, entirely in your browser.",
+  "requestFramePermissions": []
+}
