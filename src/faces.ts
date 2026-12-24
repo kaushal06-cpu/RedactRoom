@@ -7,12 +7,38 @@ const MODEL =
 
 let detector: Promise<FaceDetector> | undefined;
 
+type EmscriptenModule = { printErr?: (text: string) => void };
+
 async function load() {
   const files = await FilesetResolver.forVisionTasks(WASM);
-  return FaceDetector.createFromOptions(files, {
-    baseOptions: { modelAssetPath: MODEL },
-    runningMode: 'IMAGE',
-  });
+  const scope = self as typeof self & { Module?: EmscriptenModule };
+  const previousModule = scope.Module;
+  const moduleConfig: EmscriptenModule = {
+    ...previousModule,
+    printErr: (text: string) => {
+      const trimmed = text.trimStart();
+      if (trimmed.startsWith('INFO:')) {
+        console.info(text);
+      } else if (trimmed.startsWith('WARNING:')) {
+        console.warn(text);
+      } else if (previousModule?.printErr) {
+        previousModule.printErr(text);
+      } else {
+        console.error(text);
+      }
+    },
+  };
+  scope.Module = moduleConfig;
+  try {
+    return await FaceDetector.createFromOptions(files, {
+      baseOptions: { modelAssetPath: MODEL },
+      runningMode: 'IMAGE',
+    });
+  } finally {
+    if (scope.Module === moduleConfig) {
+      scope.Module = previousModule;
+    }
+  }
 }
 
 export async function findFaces(image: ImageBitmap): Promise<Box[]> {
